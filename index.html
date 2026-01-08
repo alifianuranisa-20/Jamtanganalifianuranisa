@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink & White Digital Watch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffd1dc 0%, #ffffff 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .watch-container {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 8px solid #ff85a2;
+            border-radius: 50px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(255, 133, 162, 0.3);
+            text-align: center;
+            transition: transform 0.3s ease;
+            width: 320px;
+            position: relative;
+        }
+
+        .watch-container:hover {
+            transform: scale(1.02);
+        }
+
+        .time-display {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            color: #ff4d7d;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(255, 77, 125, 0.1);
+        }
+
+        .date-display {
+            color: #ff85a2;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .strap {
+            position: absolute;
+            width: 120px;
+            height: 100px;
+            background: #ff85a2;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+        }
+
+        .strap-top {
+            top: -60px;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .strap-bottom {
+            bottom: -60px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .dot-decoration {
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="relative">
+        <!-- Tali Jam Atas -->
+        <div class="strap strap-top flex flex-col items-center">
+            <div class="dot-decoration"></div>
+            <div class="dot-decoration"></div>
+        </div>
+
+        <!-- Badan Jam -->
+        <div class="watch-container">
+            <div id="day" class="date-display text-sm mb-1">SENIN</div>
+            <div id="clock" class="time-display">00:00:00</div>
+            <div id="full-date" class="date-display">01 JANUARI 2024</div>
+            
+            <div class="mt-6 flex justify-center space-x-2">
+                <div class="w-2 h-2 rounded-full bg-pink-300"></div>
+                <div class="w-2 h-2 rounded-full bg-pink-400"></div>
+                <div class="w-2 h-2 rounded-full bg-pink-500"></div>
+            </div>
+        </div>
+
+        <!-- Tali Jam Bawah -->
+        <div class="strap strap-bottom flex flex-col items-center justify-end">
+            <div class="dot-decoration"></div>
+            <div class="dot-decoration"></div>
+        </div>
+    </div>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            
+            // Format Waktu
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+
+            // Format Hari dan Tanggal dalam Bahasa Indonesia
+            const days = ['MINGGU', 'SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'];
+            const months = [
+                'JANUARI', 'FEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI', 
+                'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DESEMBER'
+            ];
+
+            document.getElementById('day').textContent = days[now.getDay()];
+            
+            const dateStr = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+            document.getElementById('full-date').textContent = dateStr;
+        }
+
+        // Jalankan update setiap detik
+        setInterval(updateTime, 1000);
+        updateTime(); // Panggil sekali saat load
+    </script>
+</body>
+</html>
